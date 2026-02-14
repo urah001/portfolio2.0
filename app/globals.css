@@ -14,8 +14,8 @@ body {
 
 @layer base {
   :root {
-    --background: 250 10% 98%;
-    --foreground: 220 13% 20%;
+    --background: 0 100% 0% / 0.59;
+    --foreground: 199 100% 100%;
     --card: 0 0% 100%;
     --card-foreground: 220 13% 20%;
     --popover: 0 0% 100%;
@@ -25,8 +25,8 @@ body {
     --secondary: 220 10% 92%;
     --secondary-foreground: 220 13% 15%;
     --muted: 220 5% 85%;
-    --muted-foreground: 220 5% 50%;
-    --accent: 35 97% 52%;
+    --muted-foreground: 199 100% 100% / 0.48;
+    --accent: 199 100% 64% / 0.7;
     --accent-foreground: 220 13% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;

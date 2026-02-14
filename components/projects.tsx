@@ -1,47 +1,54 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
+import { motion } from "framer-motion";
+import { ExternalLink, Github } from "lucide-react";
+import { Badge } from "./ui/badge";
 
 interface Project {
-  id: number
-  title: string
-  description: string
-  tags: string[]
-  image: string
-  github?: string
-  live?: string
+  id: number;
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  github?: string;
+  live?: string;
 }
 
 const projects: Project[] = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A modern e-commerce platform built with Next.js, featuring real-time product updates, secure payment processing, and an intuitive admin dashboard.',
-    tags: ['Next.js', 'TypeScript', 'Stripe', 'PostgreSQL'],
-    image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=500&fit=crop',
-    github: '#',
-    live: '#',
+    title: "E-Commerce Platform",
+    description:
+      "A modern e-commerce platform built with Next.js, featuring real-time product updates, secure payment processing, and an intuitive admin dashboard.",
+    tags: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
+    image:
+      "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=500&fit=crop",
+    github: "#",
+    live: "#",
   },
   {
     id: 2,
-    title: 'Task Management App',
-    description: 'Collaborative task management application with real-time updates, team collaboration features, and intelligent task prioritization powered by AI.',
-    tags: ['React', 'Firebase', 'Tailwind CSS', 'AI/ML'],
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop',
-    github: '#',
-    live: '#',
+    title: "Task Management App",
+    description:
+      "Collaborative task management application with real-time updates, team collaboration features, and intelligent task prioritization powered by AI.",
+    tags: ["React", "Firebase", "Tailwind CSS", "AI/ML"],
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop",
+    github: "#",
+    live: "#",
   },
   {
     id: 3,
-    title: 'Data Visualization Dashboard',
-    description: 'Interactive analytics dashboard with real-time data visualization, custom charts, and actionable insights for business intelligence.',
-    tags: ['React', 'Recharts', 'Node.js', 'MongoDB'],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop',
-    github: '#',
-    live: '#',
+    title: "Data Visualization Dashboard",
+    description:
+      "Interactive analytics dashboard with real-time data visualization, custom charts, and actionable insights for business intelligence.",
+    tags: ["React", "Recharts", "Node.js", "MongoDB"],
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
+    github: "#",
+    live: "#",
   },
-]
+];
 
 export function Projects() {
   const containerVariants = {
@@ -52,7 +59,7 @@ export function Projects() {
         staggerChildren: 0.2,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -61,7 +68,7 @@ export function Projects() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   return (
     <section id="projects" className="py-20 px-6 bg-background">
@@ -74,9 +81,12 @@ export function Projects() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-foreground mb-4">Featured Projects</h2>
+          <h2 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
+            Featured Projects
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl">
-            A showcase of my recent work. Each project represents a unique challenge solved with clean code and thoughtful design.
+            A showcase of my recent work. Each project represents a unique
+            challenge solved with clean code and thoughtful design.
           </p>
         </motion.div>
 
@@ -140,18 +150,19 @@ export function Projects() {
                   {project.title}
                 </h3>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
-                  {project.description}
+                  {/* {project.description} */}
                 </p>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span
+                    <Badge
+                      variant={"outline"}
                       key={tag}
-                      className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-muted-foreground border border-border"
+                      className="px-3 py-1 text-xs font-bold rounded-full  text-muted-foreground border border-border"
                     >
                       {tag}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>
@@ -179,5 +190,5 @@ export function Projects() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

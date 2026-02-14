@@ -3,15 +3,16 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
+import { Badge } from "./ui/badge";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { label: "About", href: "#about" },
+    { label: "Home", href: "#Home", icon: "Home" },
+    { label: "About", href: "#about", icon: "Avatar" },
     { label: "Projects", href: "#projects" },
-    { label: "Blog", href: "#blog" },
-    { label: "Skills", href: "#skills" },
+    { label: "Blog", href: "#blog", icon: "Book" },
   ];
 
   return (
@@ -29,7 +30,7 @@ export function Header() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
-            A
+            U
           </motion.div>
           <span className="font-semibold text-foreground hidden sm:inline">
             Urah Developer
@@ -42,10 +43,10 @@ export function Header() {
             <motion.a
               key={item.label}
               href={item.href}
-              className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+              className="text-muted-foreground hover:text-foreground transition-colors text-4xl gap-2 font-medium "
               whileHover={{ x: 2 }}
             >
-              {item.label}
+              <Badge variant={"outline"}>{item.label}</Badge>
             </motion.a>
           ))}
         </div>
@@ -81,9 +82,9 @@ export function Header() {
         >
           <a
             href="#contact"
-            className="px-6 py-2 bg-accent text-accent-foreground rounded-lg font-medium text-sm hover:opacity-90 transition-opacity"
+            className="px-6 py-2 bg-accent text-foreground rounded-lg font-bold text-sm hover:opacity-90 transition-opacity"
           >
-            Get in touch
+            Get in touch kncekw
           </a>
         </motion.div>
       </nav>
