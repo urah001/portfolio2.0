@@ -38,17 +38,20 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <motion.a
-              key={item.label}
-              href={item.href}
-              className="text-muted-foreground hover:text-foreground transition-colors text-4xl gap-2 font-medium "
-              whileHover={{ x: 2 }}
-            >
-              <Badge variant={"outline"}>{item.label}</Badge>
-            </motion.a>
-          ))}
+        {/* styles for all navigation  */}
+        <div className="hidden md:flex items-center">
+          <Badge variant={"outline"}>
+            {navItems.map((item) => (
+              <motion.a
+                key={item.label}
+                href={item.href}
+                className="text-muted-foreground pr-4 hover:text-foreground transition-colors gap-2 font-medium p-2"
+                whileHover={{ x: 2 }}
+              >
+                <Badge variant={"outline"}>{item.label}</Badge>
+              </motion.a>
+            ))}
+          </Badge>
         </div>
 
         {/* Mobile Menu Button */}

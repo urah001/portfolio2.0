@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 export function Hero() {
   const containerVariants = {
@@ -13,16 +13,16 @@ export function Hero() {
         delayChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
+      transition: { duration: 0.8, ease: "easeOut" },
     },
-  }
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-background via-background to-secondary/20">
@@ -33,10 +33,13 @@ export function Hero() {
         animate="visible"
       >
         {/* Badge */}
-        <motion.div variants={itemVariants} className="flex justify-center mb-8">
+        <motion.div
+          variants={itemVariants}
+          className="flex justify-center mb-8"
+        >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/50 backdrop-blur-sm">
             <div className="w-2 h-2 rounded-full bg-accent" />
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-sm font-medium text-foreground">
               Available for new opportunities
             </span>
           </div>
@@ -48,12 +51,16 @@ export function Hero() {
             Crafting digital experiences that matter
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground text-balance leading-relaxed">
-            Full-stack developer passionate about building beautiful, functional web applications. Let's create something amazing together.
+            Full-stack developer passionate about building beautiful, functional
+            web applications. Let's create something amazing together.
           </p>
         </motion.div>
 
         {/* CTA Buttons */}
-        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 mb-16">
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col sm:flex-row gap-4 mb-16"
+        >
           <motion.a
             href="#projects"
             className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
@@ -79,7 +86,9 @@ export function Hero() {
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <span className="text-sm text-muted-foreground">Scroll to explore</span>
+          <span className="text-sm text-muted-foreground">
+            Scroll to explore
+          </span>
           <div className="w-6 h-10 border-2 border-muted-foreground rounded-full flex items-center justify-center">
             <motion.div
               className="w-1 h-2 bg-accent rounded-full"
@@ -90,5 +99,5 @@ export function Hero() {
         </motion.div>
       </motion.div>
     </section>
-  )
+  );
 }
