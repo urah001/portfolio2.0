@@ -48,7 +48,9 @@ export function Header() {
                 className="text-muted-foreground pr-4 hover:text-foreground transition-colors gap-2 font-medium p-2"
                 whileHover={{ x: 2 }}
               >
-                <Badge variant={"outline"}>{item.label}</Badge>
+                <Badge variant={"outline"} className="hover:bg-background p-">
+                  {item.label}
+                </Badge>
               </motion.a>
             ))}
           </Badge>
