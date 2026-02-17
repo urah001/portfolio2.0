@@ -23,7 +23,7 @@ export function Header() {
       transition={{ duration: 0.3 }}
     >
       <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
+        {/* Logo / The single letter of My name*/}
         <Link href="/" className="flex items-center gap-2">
           <motion.div
             className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center font-bold text-accent-foreground"
@@ -48,7 +48,10 @@ export function Header() {
                 className="text-muted-foreground pr-4 hover:text-foreground transition-colors gap-2 font-medium p-2"
                 whileHover={{ x: 2 }}
               >
-                <Badge variant={"outline"} className="hover:bg-background p-">
+                <Badge
+                  variant={"outline"}
+                  className="hover:bg-background px-5 py-1 font-bold text-sm"
+                >
                   {item.label}
                 </Badge>
               </motion.a>
@@ -94,7 +97,7 @@ export function Header() {
         </motion.div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile phones Menu */}
       <motion.div
         initial={{ opacity: 0, height: 0 }}
         animate={
