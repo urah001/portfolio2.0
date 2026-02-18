@@ -1,67 +1,93 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { useState } from 'react'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { motion } from "framer-motion";
+import { useState } from "react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Github,
+  icons,
+  Linkedin,
+  Twitter,
+} from "lucide-react";
 
 export function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate form submission
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      setSubmitStatus('success')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      setTimeout(() => setSubmitStatus('idle'), 3000)
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setSubmitStatus("idle"), 3000);
     } catch {
-      setSubmitStatus('error')
-      setTimeout(() => setSubmitStatus('idle'), 3000)
+      setSubmitStatus("error");
+      setTimeout(() => setSubmitStatus("idle"), 3000);
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
+
+  const socialLinks = [
+    {
+      name: "GitHub",
+      url: "https://github.com/urah001",
+      icon: <Github size={18} />,
+    },
+    {
+      name: "LinkedIn",
+      url: "https://linkedin.com",
+      icon: <Linkedin size={18} />,
+    },
+    { name: "X", url: "https://x.com", icon: <Twitter size={18} /> },
+    { name: "Instagram", url: "https://instagram.com" },
+  ];
 
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'hello@example.com',
-      href: 'mailto:hello@example.com',
+      label: "Email",
+      value: "stephensamuel063@gmail.com",
+      href: "mailto:stephensamuel063@gmail.com",
     },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+1 (555) 123-4567',
-      href: 'tel:+15551234567',
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'San Francisco, CA',
-      href: '#',
-    },
-  ]
+    // {
+    //   icon: Phone,
+    //   label: "Phone",
+    //   value: "+ (555) 123-4567",
+    //   href: "tel:+15551234567",
+    // },
+    // {
+    //   icon: MapPin,
+    //   label: "Location",
+    //   value: "San Francisco, CA",
+    //   href: "#",
+    // },
+  ];
 
   return (
     <section id="contact" className="py-20 px-6 bg-secondary/30">
@@ -74,9 +100,12 @@ export function Contact() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-foreground mb-4">Get in Touch</h2>
+          <h2 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
+            Get in Touch
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind or want to discuss opportunities? I'd love to hear from you. Reach out anytime!
+            Have a project in mind or want to discuss opportunities? I'd love to
+            hear from you. Reach out anytime!
           </p>
         </motion.div>
 
@@ -89,10 +118,12 @@ export function Contact() {
             viewport={{ once: true }}
             className="space-y-8"
           >
-            <h3 className="text-3xl font-bold text-foreground mb-8">Let's connect</h3>
+            <h3 className="text-3xl font-bold text-foreground mb-8">
+              Let's connect
+            </h3>
 
             {contactInfo.map((info) => {
-              const Icon = info.icon
+              const Icon = info.icon;
               return (
                 <motion.a
                   key={info.label}
@@ -107,13 +138,15 @@ export function Contact() {
                     <Icon size={20} />
                   </motion.div>
                   <div>
-                    <p className="font-semibold text-foreground mb-1">{info.label}</p>
+                    <p className="font-semibold text-foreground mb-1">
+                      {info.label}
+                    </p>
                     <p className="text-muted-foreground group-hover:text-accent transition-colors">
                       {info.value}
                     </p>
                   </div>
                 </motion.a>
-              )
+              );
             })}
 
             {/* Social Links */}
@@ -124,20 +157,23 @@ export function Contact() {
               viewport={{ once: true }}
               className="pt-8 border-t border-border"
             >
-              <p className="text-foreground font-semibold mb-4">Follow me on social media</p>
-              <div className="flex gap-4">
-                {['GitHub', 'LinkedIn', 'Twitter', 'Instagram'].map((social) => (
-                  <motion.a
-                    key={social}
-                    href="#"
-                    className="px-4 py-2 rounded-lg bg-secondary border border-border text-muted-foreground hover:text-accent hover:border-accent transition-colors text-sm font-medium"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {social}
-                  </motion.a>
-                ))}
-              </div>
+              <p className="text-foreground font-semibold mb-4">
+                Follow me on social media
+              </p>
+              {socialLinks.map((social) => (
+                <motion.a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-lg bg-secondary-foreground border gap-2 mr-2  border-border text-foreground hover:text-accent hover:border-accent transition-colors text-sm font-medium flex flex-row"
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {social.icon}
+                  {social.name}
+                </motion.a>
+              ))}
             </motion.div>
           </motion.div>
 
@@ -157,7 +193,9 @@ export function Contact() {
               transition={{ duration: 0.3, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <label className="block text-foreground font-semibold mb-3">Your Name</label>
+              <label className="block text-foreground font-semibold mb-3">
+                Your Name
+              </label>
               <input
                 type="text"
                 name="name"
@@ -176,7 +214,9 @@ export function Contact() {
               transition={{ duration: 0.3, delay: 0.15 }}
               viewport={{ once: true }}
             >
-              <label className="block text-foreground font-semibold mb-3">Email Address</label>
+              <label className="block text-foreground font-semibold mb-3">
+                Email Address
+              </label>
               <input
                 type="email"
                 name="email"
@@ -195,7 +235,9 @@ export function Contact() {
               transition={{ duration: 0.3, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <label className="block text-foreground font-semibold mb-3">Subject</label>
+              <label className="block text-foreground font-semibold mb-3">
+                Subject
+              </label>
               <input
                 type="text"
                 name="subject"
@@ -214,7 +256,9 @@ export function Contact() {
               transition={{ duration: 0.3, delay: 0.25 }}
               viewport={{ once: true }}
             >
-              <label className="block text-foreground font-semibold mb-3">Message</label>
+              <label className="block text-foreground font-semibold mb-3">
+                Message
+              </label>
               <textarea
                 name="message"
                 value={formData.message}
@@ -227,7 +271,7 @@ export function Contact() {
             </motion.div>
 
             {/* Status Message */}
-            {submitStatus === 'success' && (
+            {submitStatus === "success" && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -236,7 +280,7 @@ export function Contact() {
                 Thank you! I'll get back to you soon.
               </motion.div>
             )}
-            {submitStatus === 'error' && (
+            {submitStatus === "error" && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -254,12 +298,12 @@ export function Contact() {
               whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
               whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
             >
-              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+              <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
               {!isSubmitting && <Send size={20} />}
             </motion.button>
           </motion.form>
         </div>
       </div>
     </section>
-  )
+  );
 }

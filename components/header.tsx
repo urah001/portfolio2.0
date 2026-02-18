@@ -4,15 +4,22 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "./ui/badge";
+import { Book, Home, Lightbulb, User } from "lucide-react";
+import { Avatar } from "./ui/avatar";
+import AboutSection from "./about";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "#Home", icon: "Home" },
-    { label: "About", href: "#about", icon: "Avatar" },
-    { label: "Projects", href: "#projects" },
-    { label: "Blog", href: "#blog", icon: "Book" },
+    { label: "Home", href: "/", icon: <Home size={18} /> },
+    {
+      label: "About",
+      href: "/AboutSection",
+      icon: <User size={18} />,
+    },
+    { label: "Projects", href: "#projects", icon: <Lightbulb size={18} /> },
+    { label: "Blog", href: "#blog", icon: <Book size={18} /> },
   ];
 
   return (
@@ -50,9 +57,10 @@ export function Header() {
               >
                 <Badge
                   variant={"outline"}
-                  className="hover:bg-background px-5 py-1 font-bold text-sm"
+                  className="hover:bg-background px-5 py-1 font-bold text-sm flex justify-between w-full "
                 >
-                  {item.label}
+                  <div>{item.icon}</div>
+                  <div>{item.label}</div>
                 </Badge>
               </motion.a>
             ))}

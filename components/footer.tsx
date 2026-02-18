@@ -26,7 +26,7 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col">
             <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center font-bold text-accent-foreground mb-4">
-              A
+              U
             </div>
             <p className="text-muted-foreground text-sm">
               Building beautiful digital experiences with thoughtful design and
