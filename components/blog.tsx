@@ -85,8 +85,8 @@ export function Blog() {
             Latest Articles
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl">
-            Insights, tutorials, and thoughts on web development, design, and
-            technology.
+            Insights, tutorials, and thoughts on web development, Cyber
+            security, and technology.
           </p>
         </motion.div>
 

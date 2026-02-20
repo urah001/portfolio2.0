@@ -70,7 +70,7 @@ export default function AboutSection() {
 
                 <div className="flex gap-4 items-center">
                   <a
-                    href="https://github.com/"
+                    href="https://github.com/urah001"
                     target="_blank"
                     className="p-3 rounded-full border border-white/20 hover:bg-white/10 transition"
                   >
